@@ -1,0 +1,80 @@
+﻿@model IEnumerable<Demo6.Models.NthSan_Pham>
+
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 bg-info">
+    <h1 class="text-primary fw-bold text-uppercase m-0">
+        <i class="fa-solid fa-boxes-stacked me-2"></i> @ViewData["Title"]
+    </h1>
+    <a asp-action="Create" class="btn btn-success shadow-sm mx-2">
+        <i class="fa-solid fa-plus-circle me-1"></i> Thêm mới
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover table-bordered align-middle mb-0 text-center">
+            <thead class="table-primary">
+                <tr>
+                    <th style="width: 10%">@Html.DisplayNameFor(model => model.MaSanPham)</th>
+                    <th style="width: 20%">@Html.DisplayNameFor(model => model.TenSanPham)</th>
+                    <th style="width: 15%">@Html.DisplayNameFor(model => model.HinhAnh)</th>
+                    <th style="width: 10%">@Html.DisplayNameFor(model => model.SoLuong)</th>
+                    <th style="width: 10%">@Html.DisplayNameFor(model => model.DonGia)</th>
+                    <th style="width: 15%">Loại sản phẩm</th>
+                    <th style="width: 20%">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.MaSanPham</td>
+                            <td>@item.TenSanPham</td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                {
+                                    <img src="~/images/@item.HinhAnh" alt="@item.TenSanPham" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;" />
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Không có ảnh</span>
+                                }
+                            </td>
+                            <td>@item.SoLuong</td>
+                            <td>@string.Format("{0:N0} ₫", item.DonGia)</td>
+                            <td>@item.NthLoai_San_Pham?.TenLoai</td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="Xem chi tiết">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="Chỉnh sửa">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="Xóa"
+                                       onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?')">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-5">
+                            <i class="fa-solid fa-inbox fa-2x mb-2 d-block"></i>
+                            Không có dữ liệu để hiển thị
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
